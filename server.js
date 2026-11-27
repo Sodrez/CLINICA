@@ -174,15 +174,57 @@ db.query(sql, [nome, especie, raca, tutor], (erro) => {
 })
 })
 
+// AGENDAMENTOS
+// LISTAR
+
 app.get("/agendamentos", (req, res) => {
     if(!req.session.usuario){
         return res.redirect("/");
 }
 
-const sql =``
+const sql =`
+SELECT agendamentos*,
+pets.nome AS pet,
+pets.especie, 
+pets.raca,
+tutores.id,
+tutores.nome AS tutor,
+tutores.cpf
+tutores.telefone
+FROM agendamentos
+JOIN pets on agendamentos.pet_id =pets.id
+JOIN tutores ON pets.tutor_id = tutores.id
+order by data_agendamento ASC
+;`
+
+db.query(sql, (erro, agendamentos) =>{
+    if(erro) return res.send("erro ao listar agendamentos");
+    db.query("SELECT * FROM pets", (erro, pets) => {
+        if(erro)return res.send("erro ao listar");
+
+        res.render("agendamentos", {agendamentos, pets});
+    })
+})
 })
 
+app.get("/agendamentos/cadastrar", (req, res) => {
+    if(!req.session.usuario){
+        return res.redirect("/");
+}
+const{pet_id, servico, data_agendamento} = req.body;
 
+const sql = `
+INSERT INTO agendamentos (pet_id, servico, data_agendamento) VALUES(?, ?, ?);
+`
+db.query(sql, [pet_id, servico, data_agendamento], (erro) => {
+    if(erro) return res.send("erro ao agendar");
+    res.redirect("/agendamentos")
+})
+})
+
+app.listen(3000, () =>{
+    console.log("servidor rodando em `Link: http://localhost:${port}`);")
+})
 
 
 
