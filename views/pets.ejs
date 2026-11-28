@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pets</title>
+</head>
+
+<body>
+
+
+<h1>PETS</h1>
+
+<h2>Cadastrar pet</h2>
+<label >nome:</label>
+<input name="nome" required>
+<br><br>
+<label for="Especie"></label>
+<input name="especie" required>
+<br><br>
+<label >raça:</label>
+<input name="raca" required>
+<br><br>
+<label >tutor:</label>
+<input name="tutor" required>
+
+<select name="tutor_id" required>
+    <% tutores.forEach(function(tutor){  %>
+
+    <option value="<% tutor.id %>"><% tutor.nome %></option><%  %>});%>
+</select>
+
+
+
+
+
+</body>
+</html>

@@ -1,6 +1,6 @@
 // IMPORTANDO O MÓDULO DO MYSQL PARA CONECTAR AO BANCO
 require("dotenv").config();
-const mysql = require("mysql2/promise")
+const mysql = require("mysql2")
 
 // Cria uma pool de conexão, para evitar erros no banco por superlotação 
 const db = mysql.createConnection(

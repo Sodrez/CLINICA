@@ -7,7 +7,7 @@ const app = express()
 app.set("view engine", "ejs")
 app.use(express.urlencoded({extended:true}))
 
-const session = require("express-session")
+
 app.use(session({
     secret: 'cr7',
     resave: false, 
@@ -35,7 +35,7 @@ app.post("/login", (req, res) => {
         if(resultado.lenght === 0){
             return res.send("login invvalido")
         }
-
+        req.session.usuario = resultado[0].nome
         res.redirect("/principal")
     });
 });
@@ -223,7 +223,7 @@ db.query(sql, [pet_id, servico, data_agendamento], (erro) => {
 })
 
 app.listen(3000, () =>{
-    console.log("servidor rodando em `Link: http://localhost:${port}`);")
+    console.log("servidor rodando em Link: http://localhost:3000;")
 })
 
 
